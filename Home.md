@@ -15,7 +15,7 @@ Ethernet Network Adapter 200GbE**) fabrics.
 
 | Field | Value |
 | --- | --- |
-| **Repository** | [github.com/netperf_copilot](https://github.com/thehevy/netperf_copilot) |
+| **Repository** | [netperf_copilot](https://github.com/thehevy/netperf_copilot) |
 | **Wiki** | [github.com/wiki](https://github.com/thehevy/netperf_copilot/wiki) |
 | **Latest Commit** | `baefaf4` (`master`, Phases 1–7 Complete) |
 | **Validation Status** | `49/49` automated & live hardware checks passing (`0` `dmesg` faults) |
@@ -42,7 +42,7 @@ Clone: git clone https://github.com/thehevy/netperf_copilot.git
   - `MAXMESSAGESIZE` raised from 1 MB to **4 MB** (`4194304` bytes) for high-BDP and zero-copy transfers.
   - Native **`SO_ZEROCOPY` / `MSG_ZEROCOPY`** (`-Z`) support with automatic `MSG_ERRQUEUE` completion draining.
   - Direct Linux `ETHTOOL_GLINKSETTINGS` (100GbE/200GbE/400GbE/800GbE link speed, driver, firmware) and sysfs PCIe
-    Gen5/Gen6
+    5.0/6.0
     (`32.0 GT/s`, `64.0 GT/s` , `x16` , NUMA node) telemetry.
 - **Production Python Tooling (`dev/tools/`)**:
   - Zero mandatory external dependencies (pure Python 3 stdlib fallbacks for YAML, Jinja2, and SSH).
@@ -105,7 +105,7 @@ flowchart TD
     end
 
     subgraph CoreEngine["Core C Engine (src/)"]
-        Netperf["netperf (-M OMNI / Legacy TCP_STREAM)\n• 4MB MAXMESSAGESIZE & -Z MSG_ZEROCOPY\n• 2048-Core /proc/stat Active & Peak CPU\n• ETHTOOL_GLINKSETTINGS & PCIe Gen5/Gen6 sysfs"]
+        Netperf["netperf (-M OMNI / Legacy TCP_STREAM)\n• 4MB MAXMESSAGESIZE & -Z MSG_ZEROCOPY\n• 2048-Core /proc/stat Active & Peak CPU\n• ETHTOOL_GLINKSETTINGS & PCIe 5.0/6.0 sysfs"]
         Netserver["netserver (-p 18600+core)\n• NUMA-Local & Non-IRQ Core Pinned"]
     end
 
@@ -151,6 +151,6 @@ flowchart TD
 | **File Path** | `wiki/Home.md` |
 | **Created / Last Updated** | `2026-11-05` / `2026-11-09` |
 | **Keywords / Search Tags** | `netperf_copilot`, `OMNI`, `100GbE-800GbE`, `Intel Ethernet 200GbE`, `Xeon 6`, `Rules D1-D10 v3.2` |
-| **Drivers & Subsystems** | `ice`, `irdma`, `netperf`, `netserver`, `netperf-multi`, `netperf-preflight` |
+| **Drivers & Subsystems** | `ice`, `netperf`, `netserver`, `netperf-multi`, `netperf-preflight` |
 | **Validation / Patch IDs** | `DOC-NETPERF-WIKI-HOME`, `D1-D10 v3.2`, `MD013`, `D7-ID-MATCH` |
 <!-- METADATA_FOOTER_END -->
