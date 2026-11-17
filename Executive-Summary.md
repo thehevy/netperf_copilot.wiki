@@ -98,7 +98,7 @@ flowchart LR
   kernel
   anti-affinity rules (`AA-001`–`AA-024`, covering dual XPS conflicts, E-core `busy_poll` starvation, GRO/TSO state,
   IOMMU passthrough, PCIe lane degradation, C-states, and NUMA alignment), scans for noisy background processes, runs a
-  **5-iteration warmup stability gate** (requiring $\text{CV} < 5.0\%$), and verifies DUT↔LP hardware symmetry.
+  **5-iteration warmup stability gate** (requiring $\text{CV} < 5.0\\%$), and verifies DUT↔LP hardware symmetry.
 - **Automated BKM Tuner & A/B Sweep Runner (`netperf-tuner`)**: Applies architecture-specific Best Known Methods
   (`ecore` with `tx_ring=512` to avoid L2/LLC thrashing, `pcore` with `tx_ring=2048` , and `mtu1500` for
   small-packet PPS) and executes automated A/B parameter sweeps across ring sizes, coalesce timers, and stream counts.
